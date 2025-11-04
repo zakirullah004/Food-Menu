@@ -11,28 +11,16 @@
     
     <div id="navbar">
         <div id="btns">
-            <button onclick="showMenu('')">All</button>
+            <button class="active" onclick="showMenu('')">All</button>
             <button onclick="showMenu('food')">Food</button>
             <button onclick="showMenu('shake')">Shakes</button>
             <button onclick="showMenu('breakfast')">BreakFast</button>
         </div>
-    </div>
-
-    <div id="searchFilter">
         <div id="search">
             <input placeholder="search" type="text" id="input">
-            <i id="searchBtn" class="fa-solid fa-magnifying-glass"></i>
-        </div>
-        <div id="filter">
-            <select name="" id="price">
-                <option value="1" selected disabled>Price range</option>
-                <option value="0-300">0-300</option>
-                <option value="300-500">300-500</option>
-                <option value="500-1000">500-1000</option>
-                <option value="1000-3000">1000-3000</option>
-            </select>
         </div>
     </div>
+
 
     <h1 class="ourMenu">Our Menu</h1>
 

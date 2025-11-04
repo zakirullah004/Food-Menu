@@ -116,10 +116,16 @@ let menuList = [
 let mainGrid = document.querySelector("#mainGrid")
 
 function showMenu(category) {
-    const myMenu = menuList.filter((item)=>{
-        if(category){
-            return category.toLowerCase() == item.category.toLowerCase()
-        }else{
+
+    const myMenu = menuList.filter((item) => {
+        if (category) {
+            return (
+                category.toLowerCase() == item.category.toLowerCase() ||
+                item.name.toLowerCase() == category.toLowerCase() ||
+                item.name.toLowerCase().includes(category.toLowerCase())
+            );
+        }
+        else {
             return true
         }
     }).map((item) => {
@@ -149,20 +155,29 @@ showMenu()
 
 // -------------- filteration  ---------------------
 
-let priceRange = document.querySelector("#price")
-
-priceRange.addEventListener("change",function(e){
-    let range = e.target.value
-
-})
-
-
 let input = document.querySelector("#input");
 let searchBtn = document.querySelector("#searchBtn");
 
-searchBtn.addEventListener('click',function(){
-    let text = input.value.trim()
-    // console.log(text);
+input.addEventListener('input', function () {
+    let text = input.value.trim().toLowerCase()
+    showMenu(text)
+})
+input.value = "";
 
-    input.value = ""
+
+let btns = document.querySelectorAll('#btns button');
+
+function checkBtn(btn){
+    btns.forEach((btn)=>{
+        btn.classList.remove("active")
+    })
+    btn.classList.add("active")
+}
+
+btns.forEach((btn)=>{
+    btn.addEventListener('click',function(e){
+        let curBtn = e.target;
+        // console.log(curBtn);
+        checkBtn(curBtn)
+    })
 })

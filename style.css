@@ -17,10 +17,14 @@ body {
     align-items: center;
     height: 60px;
     position: relative;
+    padding:0px 20px;
 }
 
 #btns {
     height: 100%;
+    margin: 0 auto;
+    flex: 1;
+    text-align: center;
 }
 
 #btns button {
@@ -30,14 +34,7 @@ body {
     height: 100%;
     padding: 10px 30px;
     font-size: 16px;
-
-    &:hover {
-        cursor: pointer;
-        background-color: black;
-        color: white;
-    }
 }
-
 .ourMenu {
     text-align: center;
     margin-top: 30px;
@@ -50,14 +47,19 @@ body {
     object-fit: cover;
 }
 
+.active{
+        background-color: black !important;
+        color: white;
+}
+
 /* Searc and Filter */
 
-#searchFilter{
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    padding:20px 10px;
-    border-bottom: 2px solid grey;
+#search{
+}
+#search input{
+    padding:5px 10px;
+    border-radius:6px;
+    border: nones;
 }
 
 /* Grid layout of manu */
